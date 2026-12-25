@@ -113,94 +113,94 @@
   }
 
   function renderFrame(advance) {
-    if (advance) phase += 0.008;
+    if (advance) phase += 0.009;
 
     ctx.clearRect(0, 0, width, height);
 
+    // Dead-center purple black-hole right behind the crystal glass card
     const cx = width * 0.5;
-    const horizonRadius = Math.min(width * 0.34, 178);
-    const cy = Math.max(horizonRadius * 0.95, Math.min(height * 0.29, 250));
+    const cy = height * 0.5;
+    const horizonRadius = Math.min(Math.min(width, height) * 0.28, 195);
 
-    // 1. Deep gravitational nebula aura
-    const aura = ctx.createRadialGradient(cx, cy, horizonRadius * 0.7, cx, cy, horizonRadius * 3.1);
-    aura.addColorStop(0, 'rgba(113, 47, 255, 0.34)');
-    aura.addColorStop(0.32, 'rgba(148, 101, 255, 0.16)');
-    aura.addColorStop(0.62, 'rgba(79, 70, 229, 0.05)');
+    // 1. Deep volumetric purple gravitational nebula
+    const aura = ctx.createRadialGradient(cx, cy, horizonRadius * 0.65, cx, cy, horizonRadius * 3.2);
+    aura.addColorStop(0, 'rgba(113, 47, 255, 0.46)');
+    aura.addColorStop(0.28, 'rgba(148, 101, 255, 0.24)');
+    aura.addColorStop(0.58, 'rgba(79, 70, 229, 0.08)');
     aura.addColorStop(1, 'rgba(3, 0, 20, 0)');
     ctx.fillStyle = aura;
     ctx.fillRect(0, 0, width, height);
 
-    // 2. Swirling luminous purple accretion arcs (upper + tilted disk)
+    // 2. Back half of sweeping purple accretion disk (behind event horizon)
     ctx.save();
     ctx.translate(cx, cy);
-    for (let ring = 0; ring < 3; ring++) {
-      const rx = horizonRadius * (1.58 + ring * 0.26);
-      const ry = horizonRadius * (0.42 + ring * 0.08);
+    for (let ring = 0; ring < 4; ring++) {
+      const rx = horizonRadius * (1.68 + ring * 0.28);
+      const ry = horizonRadius * (0.46 + ring * 0.09);
       ctx.save();
-      ctx.rotate(-0.14 + ring * 0.05 + Math.sin(phase * 0.6 + ring) * 0.02);
+      ctx.rotate(-0.16 + ring * 0.045 + Math.sin(phase * 0.55 + ring) * 0.025);
 
       const diskGrad = ctx.createLinearGradient(-rx, 0, rx, 0);
       diskGrad.addColorStop(0, 'rgba(113, 47, 255, 0)');
-      diskGrad.addColorStop(0.22, `rgba(148, 101, 255, ${0.28 - ring * 0.06})`);
-      diskGrad.addColorStop(0.5, `rgba(244, 240, 255, ${0.42 - ring * 0.1})`);
-      diskGrad.addColorStop(0.78, `rgba(113, 47, 255, ${0.28 - ring * 0.06})`);
+      diskGrad.addColorStop(0.18, `rgba(148, 101, 255, ${0.42 - ring * 0.07})`);
+      diskGrad.addColorStop(0.5, `rgba(244, 240, 255, ${0.65 - ring * 0.12})`);
+      diskGrad.addColorStop(0.82, `rgba(113, 47, 255, ${0.42 - ring * 0.07})`);
       diskGrad.addColorStop(1, 'rgba(113, 47, 255, 0)');
 
       ctx.beginPath();
       ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
       ctx.strokeStyle = diskGrad;
-      ctx.lineWidth = 3.2 - ring * 0.8;
+      ctx.lineWidth = 4.2 - ring * 0.85;
       ctx.stroke();
       ctx.restore();
     }
     ctx.restore();
 
-    // 3. Orbital starlight particles pulled around the accretion plane
+    // 3. Orbital starlight dust spiraling around the centered black-hole
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       if (advance) p.angle += p.speed;
 
-      const rx = horizonRadius * p.orbitFactor * 1.45;
-      const ry = horizonRadius * p.orbitFactor * 0.48;
+      const rx = horizonRadius * p.orbitFactor * 1.55;
+      const ry = horizonRadius * p.orbitFactor * 0.54;
       const x = cx + Math.cos(p.angle) * rx;
       const y = cy + Math.sin(p.angle) * ry + Math.sin(p.angle * 2) * horizonRadius * p.tilt;
 
-      // Skip particles occluded behind the black-hole event horizon core
       const dx = x - cx;
       const dy = y - cy;
-      if (dx * dx + dy * dy < horizonRadius * horizonRadius * 0.94 && Math.sin(p.angle) < 0) {
+      if (dx * dx + dy * dy < horizonRadius * horizonRadius * 0.92 && Math.sin(p.angle) < 0) {
         continue;
       }
 
       ctx.beginPath();
       ctx.arc(x, y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(207, 184, 255, ${p.alpha})`;
+      ctx.fillStyle = `rgba(220, 204, 255, ${p.alpha})`;
       ctx.fill();
     }
 
-    // 4. Pitch-black event horizon core
+    // 4. Pitch-black event horizon singularity
     ctx.beginPath();
     ctx.arc(cx, cy, horizonRadius, 0, Math.PI * 2);
     ctx.fillStyle = '#030014';
     ctx.fill();
 
-    // 5. Incandescent photon ring around the event horizon edge
+    // 5. Incandescent violet-white photon ring around the event horizon
     const photonGrad = ctx.createRadialGradient(
       cx,
-      cy - horizonRadius * 0.18,
-      horizonRadius * 0.86,
+      cy - horizonRadius * 0.12,
+      horizonRadius * 0.84,
       cx,
       cy,
-      horizonRadius * 1.18
+      horizonRadius * 1.24
     );
     photonGrad.addColorStop(0, 'rgba(3, 0, 20, 0)');
-    photonGrad.addColorStop(0.56, 'rgba(244, 240, 255, 0.72)');
-    photonGrad.addColorStop(0.66, 'rgba(148, 101, 255, 0.52)');
-    photonGrad.addColorStop(0.84, 'rgba(113, 47, 255, 0.14)');
+    photonGrad.addColorStop(0.52, 'rgba(248, 244, 255, 0.88)');
+    photonGrad.addColorStop(0.64, 'rgba(148, 101, 255, 0.68)');
+    photonGrad.addColorStop(0.82, 'rgba(113, 47, 255, 0.22)');
     photonGrad.addColorStop(1, 'rgba(3, 0, 20, 0)');
 
     ctx.beginPath();
-    ctx.arc(cx, cy, horizonRadius * 1.18, 0, Math.PI * 2);
+    ctx.arc(cx, cy, horizonRadius * 1.24, 0, Math.PI * 2);
     ctx.fillStyle = photonGrad;
     ctx.fill();
   }
