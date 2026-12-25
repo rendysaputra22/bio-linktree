@@ -1,0 +1,542 @@
+/* ============================================================
+   Reflect Deep-Space Link-in-Bio Styles
+   Built directly on top of @reflect/design-system tokens
+   (design-system/styles.css) and marketing Site.jsx patterns.
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--space-black);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.space-shell {
+  position: relative;
+  min-height: 100vh;
+  background: var(--space-black);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Exact top radial purple glow from reflect-open Site.jsx */
+.space-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      42% 48% at 50% 4%,
+      rgba(148, 101, 255, 0.18) 0%,
+      rgba(3, 0, 20, 0) 70%
+    ),
+    radial-gradient(
+      28% 30% at 50% 0%,
+      rgba(113, 47, 255, 0.14) 0%,
+      rgba(3, 0, 20, 0) 65%
+    );
+}
+
+/* Subtle Reflect graph backdrop behind hero */
+.space-graph-bg {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 94vw);
+  height: auto;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 68% 64% at 50% 45%, #000 18%, transparent 76%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 45%, #000 18%, transparent 76%);
+}
+
+/* Sticky blurred header from reflect-open Site.jsx */
+.space-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(3, 0, 20, 0.4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.space-header-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-snug);
+}
+
+.brand-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(148, 101, 255, 0.45), rgba(113, 47, 255, 0.18));
+  border: 1px solid rgba(207, 184, 255, 0.28);
+  box-shadow: inset 0 0 10px rgba(191, 151, 255, 0.28);
+  color: var(--purple-text);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+}
+
+/* Signature Reflect Space Button (from design-system/components/buttons/Button.jsx) */
+.btn-space {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--purple-text);
+  background:
+    linear-gradient(180deg, rgba(60, 8, 126, 0) 0%, rgba(60, 8, 126, 0.32) 100%),
+    rgba(113, 47, 255, 0.12);
+  box-shadow:
+    inset 0 0 12px rgba(191, 151, 255, 0.24),
+    inset 0 0 0 1px rgba(207, 184, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.btn-space:hover {
+  background:
+    linear-gradient(180deg, rgba(60, 8, 126, 0) 0%, rgba(60, 8, 126, 0.42) 100%),
+    rgba(113, 47, 255, 0.24);
+  box-shadow:
+    inset 0 0 12px rgba(191, 151, 255, 0.44),
+    inset 0 0 0 1px rgba(207, 184, 255, 0.32);
+}
+
+.btn-space:active {
+  transform: scale(0.985);
+}
+
+.btn-space:focus-visible,
+.link-btn-space:focus-visible,
+.social-card:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 2px;
+}
+
+/* Main bio column */
+.bio-main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 44px 20px 64px;
+  flex: 1;
+}
+
+/* Hero profile block (matching Site.jsx Hero) */
+.bio-hero {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  margin-bottom: 24px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  font-size: var(--text-xs);
+  color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-pill-star {
+  color: var(--purple-light);
+}
+
+.avatar-wrap {
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  border-radius: var(--radius-full);
+  padding: 3px;
+  background: linear-gradient(180deg, rgba(207, 184, 255, 0.36), rgba(113, 47, 255, 0.14));
+  box-shadow:
+    0 0 36px rgba(113, 47, 255, 0.28),
+    inset 0 0 12px rgba(191, 151, 255, 0.24);
+}
+
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 101, 255, 0.18);
+  color: var(--purple-haze);
+  font-size: 26px;
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bio-title {
+  margin: 0;
+  font-size: clamp(1.85rem, 5vw, 2.35rem);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: #ffffff;
+}
+
+.bio-subtitle {
+  margin: 10px auto 0;
+  max-width: 400px;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+}
+
+/* Glass panel container (matching Site.jsx Pricing glass card) */
+.glass-panel {
+  padding: 24px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  box-shadow: inset 0 0 40px rgba(148, 101, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.section-eyebrow {
+  margin: 0 0 14px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  color: var(--purple-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-eyebrow-meta {
+  font-size: 11px;
+  font-weight: var(--weight-normal);
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+.section-divider {
+  height: 1px;
+  margin: 22px 0 20px;
+  background: var(--glass-border);
+}
+
+/* Primary Link Buttons — Reflect Space Glass variant */
+.link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.link-btn-space {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: var(--radius-xl);
+  color: var(--purple-text);
+  background:
+    linear-gradient(180deg, rgba(60, 8, 126, 0) 0%, rgba(60, 8, 126, 0.32) 100%),
+    rgba(113, 47, 255, 0.12);
+  box-shadow:
+    inset 0 0 12px rgba(191, 151, 255, 0.24),
+    inset 0 0 0 1px rgba(207, 184, 255, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition:
+    background var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.link-btn-space:hover {
+  background:
+    linear-gradient(180deg, rgba(60, 8, 126, 0) 0%, rgba(60, 8, 126, 0.42) 100%),
+    rgba(113, 47, 255, 0.24);
+  box-shadow:
+    inset 0 0 16px rgba(191, 151, 255, 0.44),
+    inset 0 0 0 1px rgba(207, 184, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.link-btn-space:active {
+  transform: translateY(0);
+}
+
+/* Icon box matching Site.jsx Features */
+.link-icon-box {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(148, 101, 255, 0.4), rgba(113, 47, 255, 0.15));
+  border: 1px solid rgba(207, 184, 255, 0.22);
+  color: #ffffff;
+}
+
+.link-content {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.link-name {
+  font-size: 15px;
+  font-weight: var(--weight-medium);
+  color: #ffffff;
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.link-host {
+  font-size: var(--text-xs);
+  color: rgba(244, 240, 255, 0.62);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-trailing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: rgba(244, 240, 255, 0.6);
+}
+
+.kbd-hint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-shortcut);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.arrow-icon {
+  transition: transform var(--duration-base) var(--ease-standard), color var(--duration-fast);
+}
+
+.link-btn-space:hover .arrow-icon,
+.social-card:hover .arrow-icon {
+  transform: translate(2px, -2px);
+  color: #ffffff;
+}
+
+/* Social cards — matching Site.jsx Wall of Love cards */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: #ffffff;
+  transition:
+    background var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-fast) var(--ease-standard);
+}
+
+.social-card:hover {
+  background: rgba(148, 101, 255, 0.08);
+  border-color: rgba(207, 184, 255, 0.24);
+  box-shadow: inset 0 0 18px rgba(148, 101, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.social-card:active {
+  transform: translateY(0);
+}
+
+.social-icon-box {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(148, 101, 255, 0.14);
+  border: 1px solid var(--glass-border);
+  color: var(--purple-haze);
+}
+
+.social-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.social-platform {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.social-handle {
+  font-size: var(--text-2xs);
+  color: rgba(255, 255, 255, 0.48);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Footer */
+.bio-footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 20px 36px;
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+
+.bio-footer-inner {
+  max-width: 540px;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 50;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(207, 184, 255, 0.28);
+  background: rgba(13, 8, 34, 0.9);
+  box-shadow:
+    inset 0 0 12px rgba(191, 151, 255, 0.22),
+    0 12px 32px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--purple-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  transition:
+    opacity var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 520px) {
+  .bio-main {
+    padding: 32px 16px 48px;
+  }
+
+  .glass-panel {
+    padding: 18px;
+  }
+
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kbd-hint,
+  .section-eyebrow-meta {
+    display: none;
+  }
+
+  .bio-footer-inner {
+    justify-content: center;
+  }
+}
