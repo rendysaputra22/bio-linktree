@@ -2,10 +2,17 @@
   const stageEl = document.getElementById('cosmos-stage');
   const toastEl = document.getElementById('toast');
   const shareBtn = document.getElementById('share-btn');
+  const shareLabel = document.getElementById('share-label');
+  const copyIcon = document.getElementById('copy-icon');
+  const checkIcon = document.getElementById('check-icon');
   const motionToggle = document.getElementById('motion-toggle');
+  const motionLabel = document.getElementById('motion-label');
+  const pauseIcon = document.getElementById('pause-icon');
+  const playIcon = document.getElementById('play-icon');
   const avatarImg = document.getElementById('avatar-img');
   const avatarFallback = document.getElementById('avatar-fallback');
   let toastTimer = null;
+  let copiedTimer = null;
 
   function showToast(message) {
     if (!toastEl) return;
@@ -17,6 +24,21 @@
     }, 2200);
   }
 
+  function showCopiedFeedback() {
+    if (shareBtn) shareBtn.classList.add('is-copied');
+    if (copyIcon) copyIcon.hidden = true;
+    if (checkIcon) checkIcon.hidden = false;
+    if (shareLabel) shareLabel.textContent = 'Copied';
+
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => {
+      if (shareBtn) shareBtn.classList.remove('is-copied');
+      if (copyIcon) copyIcon.hidden = false;
+      if (checkIcon) checkIcon.hidden = true;
+      if (shareLabel) shareLabel.textContent = 'Copy Link';
+    }, 1800);
+  }
+
   // Graceful avatar fallback to initials
   if (avatarImg && avatarFallback) {
     avatarImg.addEventListener('error', () => {
@@ -25,16 +47,13 @@
     });
   }
 
-  // Copy page link (Web Share API on mobile, clipboard fallback on desktop)
+  // Copy page link with inline button feedback + toast
   if (shareBtn) {
     shareBtn.addEventListener('click', async () => {
       const url = window.location.href;
       try {
-        if (navigator.share && /Mobi|Android|iPhone/i.test(navigator.userAgent)) {
-          await navigator.share({ title: document.title, url });
-          return;
-        }
         await navigator.clipboard.writeText(url);
+        showCopiedFeedback();
         showToast('Link copied to clipboard');
       } catch {
         const input = document.createElement('input');
@@ -43,6 +62,7 @@
         input.select();
         document.execCommand('copy');
         document.body.removeChild(input);
+        showCopiedFeedback();
         showToast('Link copied to clipboard');
       }
     });
@@ -62,7 +82,7 @@
     }
   });
 
-  // Pause / resume pure-CSS blackhole animation (R-39 & reduced-motion aware)
+  // Pause / Play pure-CSS blackhole animation with dynamic icon & label
   const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   let isPaused = reducedMotionQuery.matches;
 
@@ -72,7 +92,11 @@
     }
     if (motionToggle) {
       motionToggle.setAttribute('aria-pressed', String(isPaused));
-      motionToggle.textContent = isPaused ? 'Play black hole' : 'Pause black hole';
+    }
+    if (pauseIcon) pauseIcon.hidden = isPaused;
+    if (playIcon) playIcon.hidden = !isPaused;
+    if (motionLabel) {
+      motionLabel.textContent = isPaused ? 'Play Black Hole' : 'Pause Black Hole';
     }
   }
 
