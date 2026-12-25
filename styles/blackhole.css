@@ -37,15 +37,15 @@
 }
 
 /* ---- Asymmetric Cosmic Blackhole Composition --------------- */
-/* Positioned slightly upper-right behind the glass card so the
-   accretion disk sweeps visibly beyond the card while purple
-   light refracts through the translucent glass surface. */
+/* Positioned in the open right cosmic field on desktop so the
+   floating editorial portfolio sits cleanly beside and in front
+   of the luminous accretion disk without covering it. */
 .blackhole-system {
   position: absolute;
   top: 44%;
-  left: 56%;
-  width: clamp(500px, 76vw, 860px);
-  height: clamp(500px, 76vw, 860px);
+  left: 69%;
+  width: clamp(580px, 66vw, 940px);
+  height: clamp(580px, 66vw, 940px);
   transform: translate(-50%, -50%) rotate(-18deg);
   will-change: transform;
 }
@@ -376,11 +376,11 @@
 }
 
 /* ---- Mobile-Optimized Blackhole Framing -------------------- */
-@media (max-width: 640px) {
+@media (max-width: 899px) {
   .blackhole-system {
-    top: 39%;
-    left: 55%;
-    width: clamp(440px, 128vw, 580px);
-    height: clamp(440px, 128vw, 580px);
+    top: 30%;
+    left: 66%;
+    width: clamp(440px, 122vw, 620px);
+    height: clamp(440px, 122vw, 620px);
   }
 }
