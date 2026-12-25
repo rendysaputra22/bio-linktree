@@ -11,13 +11,13 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(62% 52% at 82% 48%, rgba(92, 32, 186, 0.2) 0%, transparent 68%),
-    radial-gradient(50% 45% at 14% 88%, rgba(44, 15, 104, 0.14) 0%, transparent 64%),
+    radial-gradient(60% 50% at 86% 46%, rgba(88, 30, 178, 0.16) 0%, transparent 68%),
+    radial-gradient(48% 44% at 14% 88%, rgba(40, 14, 96, 0.11) 0%, transparent 64%),
     linear-gradient(160deg, #04020d 0%, #060314 55%, #03010a 100%);
 }
 
-/* Soft directional scrim: calms purple glow directly behind text
-   on the left/top-left while keeping the right accretion disk luminous */
+/* Soft directional scrim: reduces purple glare behind the editorial
+   text column while preserving the luminous accretion disk on the right */
 .space-env::after {
   content: '';
   position: absolute;
@@ -25,16 +25,16 @@
   z-index: 2;
   background:
     radial-gradient(
-      58% 48% at 18% 22%,
-      rgba(4, 2, 13, 0.72) 0%,
-      rgba(4, 2, 13, 0.34) 52%,
+      62% 52% at 18% 24%,
+      rgba(4, 2, 13, 0.78) 0%,
+      rgba(4, 2, 13, 0.42) 54%,
       rgba(4, 2, 13, 0) 100%
     ),
     linear-gradient(
-      104deg,
-      rgba(4, 2, 13, 0.72) 0%,
-      rgba(4, 2, 13, 0.36) 38%,
-      rgba(4, 2, 13, 0) 68%
+      102deg,
+      rgba(4, 2, 13, 0.78) 0%,
+      rgba(4, 2, 13, 0.44) 42%,
+      rgba(4, 2, 13, 0) 72%
     );
 }
 
@@ -59,16 +59,16 @@
 }
 
 /* ---- Asymmetric Cosmic Blackhole Composition --------------- */
-/* Shifted slightly right & lower so the event horizon stays away
-   from the profile name while the luminous accretion disk sweeps
-   across the right cosmic space with smooth dark falloff. */
+/* Positioned further right and balanced vertically so the luminous
+   elliptical accretion disk frames the editorial column cleanly
+   without crowding the profile or project listing. */
 .blackhole-system {
   position: absolute;
   z-index: 1;
-  top: 56%;
-  left: 77%;
-  width: clamp(580px, 64vw, 920px);
-  height: clamp(580px, 64vw, 920px);
+  top: 50%;
+  left: 82%;
+  width: clamp(560px, 62vw, 900px);
+  height: clamp(560px, 62vw, 900px);
   transform: translate(-50%, -50%) rotate(-18deg);
   will-change: transform;
 }
@@ -381,14 +381,7 @@
   }
 }
 
-/* User pause control & reduced-motion support */
-.motion-paused .bh-lensing,
-.motion-paused .bh-disk-outer::before,
-.motion-paused .bh-disk-outer::after,
-.motion-paused .bh-disk-inner::before {
-  animation-play-state: paused;
-}
-
+/* Reduced-motion support */
 @media (prefers-reduced-motion: reduce) {
   .bh-lensing,
   .bh-disk-outer::before,
@@ -401,25 +394,25 @@
 /* ---- Mobile-Optimized Blackhole Framing -------------------- */
 @media (max-width: 899px) {
   .blackhole-system {
-    top: 52%;
-    left: 84%;
-    width: clamp(440px, 124vw, 620px);
-    height: clamp(440px, 124vw, 620px);
+    top: 45%;
+    left: 91%;
+    width: clamp(430px, 120vw, 600px);
+    height: clamp(430px, 120vw, 600px);
   }
 
   .space-env::after {
     background:
       radial-gradient(
-        82% 46% at 24% 18%,
-        rgba(4, 2, 13, 0.76) 0%,
-        rgba(4, 2, 13, 0.38) 56%,
+        86% 48% at 22% 18%,
+        rgba(4, 2, 13, 0.82) 0%,
+        rgba(4, 2, 13, 0.44) 58%,
         rgba(4, 2, 13, 0) 100%
       ),
       linear-gradient(
-        118deg,
-        rgba(4, 2, 13, 0.64) 0%,
-        rgba(4, 2, 13, 0.28) 46%,
-        rgba(4, 2, 13, 0) 78%
+        115deg,
+        rgba(4, 2, 13, 0.72) 0%,
+        rgba(4, 2, 13, 0.36) 50%,
+        rgba(4, 2, 13, 0) 80%
       );
   }
 }

@@ -1,7 +1,6 @@
 /* ============================================================
-   rnd.dev Cosmic Portfolio — Editorial Layout V2
-   Color System: Almost Black (#04020d), Deep Purple, Violet,
-   Lavender (#cbb6ff), Soft White (#f6f3ff), Muted Lavender.
+   rnd.dev Cosmic Portfolio — Final Polish
+   Minimalist Editorial Layout over Pure CSS Purple Blackhole.
    ============================================================ */
 
 /* ---- Base & Accessibility ---------------------------------- */
@@ -46,71 +45,6 @@ button:focus-visible {
   flex-direction: column;
 }
 
-/* ---- Toolbar: Two Separate Minimal Controls ---------------- */
-.floating-toolbar {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 28px 48px 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.tool-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 36px;
-  padding: 7px 13px;
-  border-radius: 10px;
-  background: rgba(14, 7, 34, 0.36);
-  border: 1px solid rgba(190, 160, 255, 0.18);
-  color: rgba(232, 222, 255, 0.9);
-  font-family: var(--font-sans);
-  font-size: var(--text-2xs);
-  font-weight: var(--weight-medium);
-  line-height: 1;
-  white-space: nowrap;
-  backdrop-filter: blur(10px) saturate(135%);
-  -webkit-backdrop-filter: blur(10px) saturate(135%);
-  transition:
-    background var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .tool-btn {
-    background: rgba(12, 6, 28, 0.88);
-  }
-}
-
-.tool-btn:hover {
-  background: rgba(113, 47, 255, 0.18);
-  border-color: rgba(207, 184, 255, 0.34);
-  color: #ffffff;
-}
-
-.tool-btn:active {
-  background: rgba(113, 47, 255, 0.24);
-}
-
-.tool-btn.is-copied {
-  border-color: rgba(207, 184, 255, 0.45);
-  color: #ffffff;
-}
-
-.tool-icon {
-  flex: none;
-  color: #cbb6ff;
-}
-
 /* ---- Editorial Portfolio Canvas ---------------------------- */
 .portfolio-canvas {
   position: relative;
@@ -118,13 +52,14 @@ button:focus-visible {
   width: 100%;
   max-width: 1080px;
   margin: auto;
-  padding: 40px 48px 68px;
+  padding: 64px 48px 48px;
 }
 
 .profile-hero,
 .editorial-projects,
-.social-connections {
-  max-width: 600px;
+.social-connections,
+.site-footer {
+  max-width: 580px;
 }
 
 /* ---- 1. Profile Composition (Avatar -> Role -> Name -> Bio)  */
@@ -132,7 +67,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  margin-bottom: 58px;
+  margin-bottom: 56px;
 }
 
 .profile-avatar {
@@ -210,23 +145,22 @@ button:focus-visible {
   color: #cbb6ff;
 }
 
-/* ---- 2. Projects: 100% Consistent Editorial Listing -------- */
+/* ---- 2. Projects: Editorial Listing ------------------------ */
 .editorial-projects {
   margin-bottom: 52px;
 }
 
 .project-listing {
-  border-top: 1px solid rgba(190, 160, 255, 0.18);
+  border-top: 1px solid rgba(190, 160, 255, 0.16);
 }
 
-/* Identical flat editorial row for every project — zero card border or radius */
 .project-row {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  align-items: center;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
   gap: 18px;
   padding: 24px 0;
-  border-bottom: 1px solid rgba(190, 160, 255, 0.18);
+  border-bottom: 1px solid rgba(190, 160, 255, 0.16);
   background: transparent;
   color: #f6f3ff;
   transition:
@@ -235,7 +169,7 @@ button:focus-visible {
 }
 
 .project-row:hover {
-  border-bottom-color: rgba(207, 184, 255, 0.4);
+  border-bottom-color: rgba(207, 184, 255, 0.38);
 }
 
 .project-row:active {
@@ -247,7 +181,6 @@ button:focus-visible {
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: #cbb6ff;
-  align-self: flex-start;
   padding-top: 6px;
 }
 
@@ -256,6 +189,14 @@ button:focus-visible {
   flex-direction: column;
   gap: 5px;
   min-width: 0;
+}
+
+/* Arrow aligned directly with the project name */
+.project-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 .project-name {
@@ -269,6 +210,19 @@ button:focus-visible {
 
 .project-row:hover .project-name {
   color: #ffffff;
+}
+
+.project-arrow {
+  flex: none;
+  color: #b492ff;
+  transition:
+    transform var(--duration-base) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.project-row:hover .project-arrow {
+  color: #ffffff;
+  transform: translateX(5px);
 }
 
 .project-desc {
@@ -288,20 +242,7 @@ button:focus-visible {
   color: #e4d6ff;
 }
 
-.project-arrow {
-  flex: none;
-  color: #b492ff;
-  transition:
-    transform var(--duration-base) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-}
-
-.project-row:hover .project-arrow {
-  color: #ffffff;
-  transform: translateX(5px);
-}
-
-/* ---- 3. Connect: Minimal Horizontal Social Section --------- */
+/* ---- 3. Connect: Minimal Responsive Social Section --------- */
 .social-connections {
   display: flex;
   flex-direction: column;
@@ -345,11 +286,13 @@ button:focus-visible {
   color: #ffffff;
 }
 
+/* Flexible horizontal alignment with safe wrapping on narrow screens */
 .social-text {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 2px 12px;
   flex: 1;
   min-width: 0;
 }
@@ -368,13 +311,13 @@ button:focus-visible {
 .social-user {
   font-size: var(--text-xs);
   color: rgba(210, 198, 244, 0.82);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .social-arrow {
   flex: none;
+  margin-left: 4px;
   color: #b492ff;
   transition:
     transform var(--duration-fast) var(--ease-standard),
@@ -386,47 +329,33 @@ button:focus-visible {
   transform: translate(2px, -2px);
 }
 
-/* ---- Ephemeral Toast --------------------------------------- */
-.toast {
-  position: fixed;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%) translateY(14px);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 40;
-  padding: 10px 18px;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(190, 160, 255, 0.26);
-  background: rgba(14, 7, 32, 0.94);
-  color: #f4f0ff;
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  transition:
-    opacity var(--duration-base) var(--ease-standard),
-    transform var(--duration-base) var(--ease-standard);
+/* ---- 4. Minimal Footer ------------------------------------- */
+.site-footer {
+  margin-top: 52px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(190, 160, 255, 0.12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.toast.is-visible {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.footer-copy,
+.footer-note {
+  margin: 0;
+  font-size: var(--text-2xs);
+  line-height: 1.5;
+  color: rgba(206, 192, 242, 0.72);
+}
+
+.footer-note {
+  color: rgba(196, 180, 238, 0.66);
 }
 
 /* ---- Mobile-First Responsive Refinements ------------------- */
 @media (max-width: 720px) {
-  .floating-toolbar {
-    padding: 18px 20px 0;
-    justify-content: flex-start;
-    gap: 8px;
-  }
-
-  .tool-btn {
-    min-height: 44px;
-    padding: 10px 13px;
-  }
-
   .portfolio-canvas {
-    padding: 34px 20px 52px;
+    padding: 40px 20px 36px;
   }
 
   .profile-hero {
@@ -444,19 +373,19 @@ button:focus-visible {
   }
 
   .project-row {
-    grid-template-columns: 28px minmax(0, 1fr) auto;
+    grid-template-columns: 28px minmax(0, 1fr);
     gap: 14px;
     padding: 20px 0;
   }
 
-  .social-text {
-    gap: 8px;
+  .site-footer {
+    margin-top: 44px;
+    padding-top: 20px;
   }
 }
 
 /* ---- Reduced Motion ---------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  .tool-btn,
   .project-row,
   .project-name,
   .project-domain,
@@ -464,8 +393,7 @@ button:focus-visible {
   .social-item,
   .social-icon,
   .social-platform,
-  .social-arrow,
-  .toast {
+  .social-arrow {
     transition: none;
   }
 
